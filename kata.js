@@ -25,13 +25,15 @@ export function filtrerParStatut(objets, statut) {
 //           S'il n'existe pas, renvoie null.
 export function trouverParId(objets, id) {
    return objets.find((objet) => objet.id === id) ?? null
-}
+};
 
 
 // ─── 4 ─── Renvoie le poids total de tous les objets, arrondi à une décimale.
 export function poidsTotal(objets) {
+   const total = objets.reduce((acc, objet) => acc + objet.poidsKg, 0)
+   return Math.round(total*10) / 10
 
-}
+};
 
 
 // ─── BONUS A ─── Renvoie un objet qui compte les objets par statut.
