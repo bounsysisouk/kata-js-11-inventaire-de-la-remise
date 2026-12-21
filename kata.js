@@ -39,6 +39,10 @@ export function poidsTotal(objets) {
 // ─── BONUS A ─── Renvoie un objet qui compte les objets par statut.
 //                 Forme attendue : { en_rayon: 3, vendu: 3, ... }
 export function compterParStatut(objets) {
+   return objets.reduce((acc, objet) => {
+      acc[objet.statut] = (acc[objet.statut] || 0) +1
+      return acc
+   }, {})
 
 }
 
